@@ -299,8 +299,8 @@
 | tenant_id | [string](#string) |  |  |
 | name | [string](#string) |  |  |
 | created_by | [string](#string) |  |  |
-| created_at | [double](#double) |  |  |
-| updated_at | [double](#double) |  |  |
+| created_at | [int64](#int64) |  | Unix microseconds since epoch. |
+| updated_at | [int64](#int64) |  |  |
 | meta | [google.protobuf.Struct](#google-protobuf-Struct) |  | Opaque meta dialog (type, title, dmKey, … — на стороне интегратора). |
 | member | [DialogMember](#chat3-integrator-DialogMember) |  | Контекст членства запрашивающего user_id (unread и т.п.). |
 | last_message | [Message](#chat3-integrator-Message) |  | Последнее сообщение, если include_last_message=true. |
@@ -322,7 +322,7 @@
 | ----- | ---- | ----- | ----------- |
 | dialog_id | [string](#string) |  |  |
 | tenant_id | [string](#string) |  |  |
-| created_at | [double](#double) |  |  |
+| created_at | [int64](#int64) |  |  |
 | meta | [google.protobuf.Struct](#google-protobuf-Struct) |  | Opaque meta dialog. |
 | member_user_ids | [string](#string) | repeated | Текущий список member user_id. |
 
@@ -806,10 +806,10 @@
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | unread_count | [int32](#int32) |  |  |
-| last_seen_at | [double](#double) |  |  |
-| last_message_at | [double](#double) |  |  |
+| last_seen_at | [int64](#int64) |  | Unix microseconds since epoch. |
+| last_message_at | [int64](#int64) |  |  |
 | is_active | [bool](#bool) |  |  |
-| joined_at | [double](#double) |  | Когда user стал member (мс/мкс timestamp Chat3). |
+| joined_at | [int64](#int64) |  | Когда user стал member. |
 
 
 
@@ -833,15 +833,15 @@
 | statuses | [MessageStatus](#chat3-integrator-MessageStatus) | repeated |  |
 | reaction_set | [google.protobuf.Struct](#google-protobuf-Struct) |  |  |
 | sender_info | [SenderInfo](#chat3-integrator-SenderInfo) |  |  |
-| created_at | [double](#double) |  |  |
+| created_at | [int64](#int64) |  | Unix microseconds since epoch. |
 | topic_id | [string](#string) |  |  |
 | topic | [google.protobuf.Struct](#google-protobuf-Struct) |  |  |
 | deleted | [bool](#bool) |  | Soft-delete flag. |
-| deleted_at | [double](#double) |  |  |
+| deleted_at | [int64](#int64) |  |  |
 | deleted_by | [string](#string) |  |  |
 | status_message_matrix | [google.protobuf.Struct](#google-protobuf-Struct) |  |  |
 | edited | [bool](#bool) |  |  |
-| edited_at | [double](#double) |  |  |
+| edited_at | [int64](#int64) |  |  |
 | edited_by | [string](#string) |  |  |
 
 
@@ -859,8 +859,8 @@
 | ----- | ---- | ----- | ----------- |
 | user_id | [string](#string) |  |  |
 | status | [string](#string) |  | Значение статуса, напр. read / delivered. |
-| read_at | [double](#double) |  |  |
-| created_at | [double](#double) |  |  |
+| read_at | [int64](#int64) |  | Unix microseconds since epoch. |
+| created_at | [int64](#int64) |  |  |
 
 
 
@@ -1030,7 +1030,7 @@
 | ----- | ---- | ----- | ----------- |
 | user_id | [string](#string) |  |  |
 | name | [string](#string) |  |  |
-| created_at | [double](#double) |  |  |
+| created_at | [int64](#int64) |  | Unix microseconds since epoch. |
 | meta | [google.protobuf.Struct](#google-protobuf-Struct) |  |  |
 
 
@@ -1214,7 +1214,7 @@
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | tenant_id | [string](#string) |  |  |
-| created_at | [double](#double) |  |  |
+| created_at | [int64](#int64) |  |  |
 | meta | [google.protobuf.Struct](#google-protobuf-Struct) |  |  |
 
 
@@ -1238,7 +1238,7 @@
 | source_event_type | [string](#string) |  | Исходный domain event, напр. message.create. |
 | update_type | [string](#string) |  |  |
 | data | [google.protobuf.Struct](#google-protobuf-Struct) |  | Полезная нагрузка update (структура зависит от update_type). |
-| created_at | [double](#double) |  | Unix time (мс, double как в Chat3). |
+| created_at | [int64](#int64) |  | Unix time: int64 microseconds since epoch. |
 
 
 
@@ -1322,7 +1322,7 @@
 | user_id | [string](#string) |  | Стабильный id пользователя в тенанте (часто login). |
 | tenant_id | [string](#string) |  |  |
 | type | [string](#string) |  | Тип сущности user, обычно &#34;user&#34;. |
-| created_at | [double](#double) |  |  |
+| created_at | [int64](#int64) |  |  |
 | meta | [google.protobuf.Struct](#google-protobuf-Struct) |  | Профильная meta (name и произвольные ключи). |
 
 

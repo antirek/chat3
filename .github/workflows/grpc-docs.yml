@@ -4,13 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - "packages-shared/proto/**"
+      - "packages-shared/proto/**/*.proto"
       - "scripts/gen-grpc-docs.sh"
       - "docs/grpc/**"
       - ".github/workflows/grpc-docs.yml"
   pull_request:
     paths:
-      - "packages-shared/proto/**"
+      - "packages-shared/proto/**/*.proto"
       - "scripts/gen-grpc-docs.sh"
       - "docs/grpc/**"
       - ".github/workflows/grpc-docs.yml"
