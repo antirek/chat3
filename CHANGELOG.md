@@ -9,6 +9,20 @@
 
 ---
 
+## [0.0.96] — 2026-12-09
+
+### Fixed
+
+- **OpenTelemetry (#16314):** экспорт OTLP logs (`BatchLogRecordProcessor({ exporter })`), `otelRegister` первым импортом (mongoose/amqplib spans у workers), ignore `/health`/`/readyz` в HTTP traces; W3C в OutboxEvent/AMQP (follow-up QA).
+
+### Docker
+
+```text
+antirek/mms3:0.0.96
+```
+
+---
+
 ## [0.0.95] — 2026-11-24
 
 ### Added

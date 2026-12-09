@@ -1,6 +1,6 @@
 {
   "name": "@chat3/integrator-grpc-proto",
-  "version": "0.0.95",
+  "version": "0.0.96",
   "description": "Protocol Buffers definitions for Chat3 User gRPC service",
   "type": "module",
   "private": true,
